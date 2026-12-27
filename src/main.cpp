@@ -17,12 +17,19 @@ class $modify(GravityLevel, GJGameLevel) {
     void encodeWithCoder(DS_Dictionary* dict) {
         GJGameLevel::encodeWithCoder(dict);
         if (m_levelType != GJLevelType::Editor) return;
-        if (auto const& rules = m_fields->m_rules; !rules.empty()) dict->setStringForKey("rules"_spr, rules);
+        if (m_fields->m_rules.empty()) return;
+        // A dictionary because DS_Dictionary::setStringForKey can't be called on iOS.
+        auto data = CCDictionary::create();
+        data->setObject(CCString::create(m_fields->m_rules), "rules");
+        dict->setDictForKey("data"_spr, data);
     }
 
     void dataLoaded(DS_Dictionary* dict) {
         GJGameLevel::dataLoaded(dict);
-        if (auto rules = dict->getStringForKey("rules"_spr); !rules.empty()) m_fields->m_rules = rules;
+        if (dict->stepIntoSubDictWithKey("data"_spr)) {
+            m_fields->m_rules = dict->getStringForKey("rules");
+            dict->stepOutOfSubDict();
+        }
     }
 };
 
