@@ -1,0 +1,37 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
+	},
+	"id": "randonaughtica.gd-gravity",
+	"name": "GD Gravity",
+	"version": "v1.0.0",
+	"developer": "randonaughtica",
+	"description": "Give editor objects gravity, watch them fall, and bake it all into keyframes.",
+	"tags": ["editor", "enhancement"],
+	"early-load": true,
+	"links": {
+		"source": "https://github.com/randonaughtica-arch/GDGravity"
+	},
+	"issues": {
+		"info": "Report bugs on GitHub. A copy of the level helps a lot.",
+		"url": "https://github.com/randonaughtica-arch/GDGravity/issues"
+	},
+	"dependencies": {
+		"geode.node-ids": ">=v1.25.1"
+	},
+	"resources": {
+		"sprites": ["resources/*.png"]
+	},
+	"settings": {
+		"show-outlines": {
+			"type": "bool",
+			"name": "Show Outlines",
+			"description": "Outline objects that have gravity rules in the editor, with an arrow for their starting speed.",
+			"default": true
+		}
+	}
+}
