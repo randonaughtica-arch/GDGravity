@@ -416,7 +416,7 @@ protected:
         m_slider = SliderNode::create([this](SliderNode*, float value) {
             if (m_followingTime) return;
             m_playing = false;
-            this->show(value);
+            this->seek(value);
         });
         m_slider->setMin(0.f);
         m_slider->setMax(m_length);
@@ -444,12 +444,12 @@ protected:
         m_mainLayer->addChild(info);
 
         Session::get()->startPreview(std::move(motions));
-        this->show(0.f);
+        this->seek(0.f);
         this->scheduleUpdate();
         return true;
     }
 
-    void show(float time) {
+    void seek(float time) {
         m_time = std::clamp(time, 0.f, m_length);
         m_clock->setString(fmt::format("{:.1f} / {:.1f}", m_time, m_length).c_str());
         if (auto session = Session::get()) session->showPreview(m_time);
@@ -457,7 +457,7 @@ protected:
 
     void update(float dt) override {
         if (!m_playing) return;
-        this->show(m_time + dt);
+        this->seek(m_time + dt);
         m_followingTime = true;
         m_slider->setValue(m_time);
         m_followingTime = false;
